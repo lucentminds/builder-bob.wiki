@@ -34,7 +34,7 @@ Things I liked about other solutions:
 
 
 ## Promises
-I''ve been a big fan of [promises](https://github.com/kriskowal/q). Ever since I was forced into asychronous programming, I have always been challenged with writing async code that is readable in a linear sequencial order. I think promises can be used as a primary component in a build tool to control flow and build order. I prefer to use [q](https://github.com/kriskowal/q) for promises rather than native JavaScript promises just because of familiarity.
+I've been a big fan of [promises](https://github.com/kriskowal/q). Ever since I was forced into asychronous programming, I have always been challenged with writing async code that is readable in a linear sequencial order. I think promises can be used as a primary component in a build tool to control flow and build order. I prefer to use [q](https://github.com/kriskowal/q) for promises rather than native JavaScript promises just because of familiarity.
 
 ## The Overall idea
 Here's some pseudo code to illustrate the concept.
@@ -52,7 +52,7 @@ module.exports = function( bob ){
                 'file1.css',
                 'file2.css'
             ], 'file3.css' ),
-            
+
             concat([
                 'file1.js',
                 'file2.js'

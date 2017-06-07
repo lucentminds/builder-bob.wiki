@@ -23,45 +23,34 @@ var resolve = require( 'promise-resolve-path' );
 var bob = require( 'builder-bob' );
 
 var builder = module.exports = function( bob ){
-    
+
+    // Create the "build" job for main.
+    var buildJobMain = bob.createJob( 'build' );
+
+    // Create the "build" job for modules.
+    var buildJobMods = bob.createJob( 'build-modules' );
+
     // Use glob to quickly locate all of the sub-module bobfiles.
     return glob( './modules/**/bobfile.js' )
 
     // Resolve all of the paths to absolute paths.
     .then( resolve )
 
-    // Create your jobs.
+    // Add the "build" tasks from your modules to the main build.
     .then(function( aBobfiles ){
-
-        // Create the "build" job.
-        var buildJob = bob.createJob( 'build' );
-
-        buildJob.addTask( 'build-modules', function(){
-            var i, l = aResolved.length;
-            var oBatch, aProm = [];
-
-            // Loop over each absolute bobfile path.
-            for( i = 0; i < l; i++ ) {
-
-                // Get the module batch object.
-                oBatch = require( aResolved[ i ] )( bob );
-
-                // Run the module builder.
-                aProm.push( oBatch.getJob( 'build' ).run() );
-
-            }// /for()
-
-            // https://github.com/kriskowal/q/wiki/API-Reference#promise-for-array-methods
-            return Q.all( aProm );
-
-        });
-
-        // Add another task.
-        buildJob.addTask( 'concat', function(){ ...
-
-        // Create a "watch" job.
-        var watchJob = bob.createJob( 'watch' )...
+        buildJobMods.addDependencies( 'build', aBobfiles );
     });
+
+    // Add module build task.
+    buildJob.addTask( 'build-modules', function(){
+        return buildJobMods.run();
+    });
+
+    // Add another task.
+    buildJob.addTask( 'concat', function(){ ...
+
+    // Create a "watch" job.
+    var watchJob = bob.createJob( 'watch' )...
 
 
     // Always return bob. :)
@@ -82,20 +71,20 @@ var builder = module.exports = function( bob ){
 
     // Create the "build" job.
     var buildJob = batch.createJob( 'build', function(){
-        
+
         console.log( 'Put module build stuff here!' );
 
     });
 
     // Add another task to the build job.
     buildJob.addTask( 'another-task', function(){
-        
+
         console.log( 'This is another task!' );
 
     });
 
-    // Return the batch instance instead of bob. :\
-    return batch;
+    // Always return bob. :)
+    return bob;
 
 };// /export()
 ```
@@ -127,7 +116,7 @@ var builder = module.exports = function( bob ){
                 // Create promises here.
             }
         }
-        
+
     ]);
 
     // Always return bob. :)
