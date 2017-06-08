@@ -1,8 +1,6 @@
-# bob
 Here's what's inside of __bob__.
 
-
-#### bob.createJob( cJobname[, fnFirsttask ] )
+#### bob.createJob( cJobname[,fnFirsttask] )
 Creates a new job to add a list of tasks to.
 
 ~~~js
